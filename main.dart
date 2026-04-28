@@ -7,12 +7,12 @@ class Animal {
   // Constructor
   Animal(this.nombre, this.especie, this.edad);
 
-  // Método genérico
+  // Método 
   void hacerSonido() {
     print('$nombre hace un sonido genérico.');
   }
 
-  // Muestra los datos del animal
+  //  datos del animal
   void mostrarInfo() {
     print('--- Info del Animal ---');
     print('Nombre:  $nombre');
@@ -20,7 +20,7 @@ class Animal {
     print('Edad:    $edad años');
   }
 
-  // Retorna true si tiene 3 o más años
+  //  true si tiene 3 o más años
   bool esAdulto() {
     return edad >= 3;
   }
@@ -44,7 +44,7 @@ class Perro extends Animal {
 }
 void main() {
   // Objeto Animal
-  Animal miAnimal = Animal('León', 'Felino', 5);
+  Animal miAnimal = Animal('Gato', 'Felino', 5);
   miAnimal.mostrarInfo();
   miAnimal.hacerSonido();
   print('¿Es adulto? ${miAnimal.esAdulto()}'); // true
@@ -52,7 +52,7 @@ void main() {
   print(''); // línea en blanco
 
   // Objeto Perro
-  Perro miPerro = Perro('Rex', 'Canino', 2);
+  Perro miPerro = Perro('Neron', 'Canino', 2);
   miPerro.mostrarInfo();
   miPerro.hacerSonido();         // sobreescrito
   print('¿Es adulto? ${miPerro.esAdulto()}'); // false (2 < 3)
