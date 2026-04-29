@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Actividades – FRATER</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/actividades.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="../index.html" class="nav-logo">
+        <div class="logo-icon">F</div>
+        <span>FRATER</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Sobre Nosotros</a></li>
+        <li><a href="visitas.html">Visitas</a></li>
+        <li><a href="reuniones.html">Reuniones Formativas</a></li>
+        <li><a href="cursillos.html">Cursillos</a></li>
+        <li><a href="retiro.html">Retiro Espiritual</a></li>
+        <li><a href="actividades.html" class="active">Actividades</a></li>
+      </ul>
+      <a href="../index.html#contacto" class="btn-unete">Únete</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <div class="section-tag">NUESTRAS ACTIVIDADES</div>
+      <h1>Lo que hacemos<br><em>con amor</em></h1>
+      <p>Conoce todas las actividades que realizamos para acompañar a personas con discapacidad en su camino de fe e inclusión.</p>
+    </div>
+  </section>
+
+  <!-- NUEVA ACTIVIDAD (Panel de administración) -->
+  <section class="add-actividad-section">
+    <div class="container">
+      <div class="add-toggle-btn" onclick="toggleAddForm()">
+        <span id="addBtnIcon">+</span> Publicar nueva actividad
+      </div>
+      <div class="add-form-wrap" id="addFormWrap">
+        <h3>Nueva Actividad</h3>
+        <div class="add-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>TÍTULO *</label>
+              <input type="text" id="newTitulo" placeholder="Nombre de la actividad" />
+            </div>
+            <div class="form-group">
+              <label>CATEGORÍA *</label>
+              <select id="newCategoria">
+                <option value="Visita">Visita</option>
+                <option value="Cursillo">Cursillo</option>
+                <option value="Retiro">Retiro Espiritual</option>
+                <option value="Reunión">Reunión Formativa</option>
+                <option value="Evento">Evento Especial</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>DESCRIPCIÓN *</label>
+              <textarea id="newDesc" placeholder="Describe la actividad..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>FECHA</label>
+              <input type="date" id="newFecha" />
+              <label style="margin-top:12px">URL DE IMAGEN (opcional)</label>
+              <input type="text" id="newImagen" placeholder="https://..." />
+            </div>
+          </div>
+          <button class="btn-guardar" onclick="guardarActividad()">✓ Guardar actividad</button>
+          <p class="form-msg" id="addMsg"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTROS -->
+  <section class="filtros-section">
+    <div class="container">
+      <div class="filtros-row">
+        <button class="filtro-btn active" data-cat="Todas" onclick="filtrar(this, 'Todas')">Todas</button>
+        <button class="filtro-btn" data-cat="Visita" onclick="filtrar(this, 'Visita')">Visitas</button>
+        <button class="filtro-btn" data-cat="Cursillo" onclick="filtrar(this, 'Cursillo')">Cursillos</button>
+        <button class="filtro-btn" data-cat="Retiro" onclick="filtrar(this, 'Retiro')">Retiros</button>
+        <button class="filtro-btn" data-cat="Reunión" onclick="filtrar(this, 'Reunión')">Reuniones</button>
+        <button class="filtro-btn" data-cat="Evento" onclick="filtrar(this, 'Evento')">Eventos</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTA DE ACTIVIDADES -->
+  <section class="actividades-lista-section">
+    <div class="container">
+      <div class="actividades-grid" id="actividadesGrid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-icon">F</div>
+          <span class="footer-logo-name">FRATER</span>
+        </div>
+        <p>Movimiento de acompañamiento espiritual e inclusión plena de personas con discapacidad.</p>
+      </div>
+      <div class="footer-col">
+        <h4>NAVEGACIÓN</h4>
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Sobre Nosotros</a></li>
+          <li><a href="actividades.html">Actividades</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SÍGUENOS</h4>
+        <ul class="social-list">
+          <li><a href="https://facebook.com/FRATER" target="_blank" class="social-link facebook">Facebook</a></li>
+          <li><a href="https://instagram.com/FRATER" target="_blank" class="social-link instagram">Instagram</a></li>
+          <li><a href="https://youtube.com/@FRATER" target="_blank" class="social-link youtube">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 FRATER. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="../js/actividades.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    let categoriaActiva = 'Todas';
+
+    function renderGrid() {
+      const grid = document.getElementById('actividadesGrid');
+      let lista = getActividades();
+      if (categoriaActiva !== 'Todas') {
+        lista = lista.filter(a => a.categoria === categoriaActiva);
+      }
+      if (lista.length === 0) {
+        grid.innerHTML = '<p class="cargando">No hay actividades en esta categoría.</p>';
+        return;
+      }
+      grid.innerHTML = lista.map(a => actividadCardHTML(a, true)).join('');
+    }
+
+    function actividadCardHTML(a, showDelete) {
+      const fecha = a.fecha ? new Date(a.fecha + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const imgHTML = a.imagen ? `<img src="${a.imagen}" alt="${a.titulo}" />` : `<span>♥</span>`;
+      const deleteBtn = showDelete ? `<button class="delete-btn" onclick="eliminar(${a.id})">✕</button>` : '';
+      return `
+        <div class="act-card">
+          ${deleteBtn}
+          <div class="act-card-img">${imgHTML}</div>
+          <div class="act-card-body">
+            <span class="act-tag">${a.categoria || 'Actividad'}</span>
+            <h4>${a.titulo}</h4>
+            <p>${a.descripcion}</p>
+            ${fecha ? `<p class="act-date">📅 ${fecha}</p>` : ''}
+          </div>
+        </div>`;
+    }
+
+    function filtrar(btn, cat) {
+      document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      categoriaActiva = cat;
+      renderGrid();
+    }
+
+    function toggleAddForm() {
+      const wrap = document.getElementById('addFormWrap');
+      const icon = document.getElementById('addBtnIcon');
+      const open = wrap.classList.toggle('open');
+      icon.textContent = open ? '−' : '+';
+    }
+
+    function guardarActividad() {
+      const titulo    = document.getElementById('newTitulo').value.trim();
+      const desc      = document.getElementById('newDesc').value.trim();
+      const categoria = document.getElementById('newCategoria').value;
+      const fecha     = document.getElementById('newFecha').value;
+      const imagen    = document.getElementById('newImagen').value.trim();
+      const msg       = document.getElementById('addMsg');
+
+      if (!titulo || !desc) {
+        msg.style.color = '#e74c3c';
+        msg.textContent = 'Por favor completa el título y la descripción.';
+        return;
+      }
+      saveActividad({ titulo, descripcion: desc, categoria, fecha, imagen });
+      msg.style.color = '#D4A017';
+      msg.textContent = '✓ Actividad publicada correctamente.';
+      document.getElementById('newTitulo').value = '';
+      document.getElementById('newDesc').value   = '';
+      document.getElementById('newFecha').value  = '';
+      document.getElementById('newImagen').value = '';
+      renderGrid();
+      setTimeout(() => { msg.textContent = ''; }, 3000);
+    }
+
+    function eliminar(id) {
+      if (confirm('¿Eliminar esta actividad?')) {
+        deleteActividad(id);
+        renderGrid();
+      }
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
